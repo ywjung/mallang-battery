@@ -1,0 +1,41 @@
+[package]
+name = "battery-app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+battery-art = { path = "../art" }
+battery-core = { path = "../core" }
+dioxus = { version = "0.7" }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+# 배경화면을 사진으로 저장할 때 PNG로 굽는다.
+battery-art = { path = "../art", features = ["png"] }
+objc2 = "0.6"
+objc2-ui-kit = { version = "0.3", default-features = false, features = [
+    "std",
+    "objc2-core-foundation",
+    "UIDevice",
+    "UIGeometry",
+    "UIImage",
+    "UIImagePickerController",
+    "UIResponder",
+    "UIScene",
+    "UIScreen",
+    "UIView",
+    "UIViewController",
+    "UIWindow",
+    "UIWindowScene",
+] }
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "std",
+    "NSData",
+    "NSString",
+    "NSUserDefaults",
+] }
+tokio = { version = "1", features = ["time"] }
+
+[features]
+default = ["desktop"]
+desktop = ["dioxus/desktop"]
+mobile = ["dioxus/mobile"]

@@ -1,0 +1,16 @@
+[package]
+name = "battery-art"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+battery-core = { path = "../core" }
+# 그림을 PNG로 굽는 기능. 위젯과 배경화면 저장에서만 쓴다.
+resvg = { version = "0.51", default-features = false, optional = true }
+
+[features]
+png = ["dep:resvg"]
+
+[[example]]
+name = "bake"
+required-features = ["png"]

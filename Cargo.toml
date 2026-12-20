@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/art", "crates/app", "crates/widget"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[profile.dev.package."*"]
+opt-level = 1
+
+# App Store에 올리는 빌드. 크기를 줄인다.
+[profile.release]
+lto = "thin"
+strip = true

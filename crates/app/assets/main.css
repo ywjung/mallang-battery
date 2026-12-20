@@ -1,0 +1,580 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  background: #fff9f5;
+  color: #3a2e39;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 아이폰에서는 노치와 홈 막대를 피해 여백을 잡는다. 맥에서는 env() 값이 0이다. */
+.app {
+  min-height: 100vh;
+  padding: calc(12px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── 머리말: 앱 이름과 상단바 알약 ─────────── */
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  transition: color 0.3s;
+}
+
+.status-pill {
+  width: 150px;
+  height: 72px;
+}
+
+/* 그림은 Rust가 만든 SVG를 통째로 넣는다. 감싸는 상자 크기를 따르게 한다. */
+.status-pill svg,
+.buddy svg,
+.sticker-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ── 캐릭터 무대 ───────────────────────────── */
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  border-radius: 36px;
+  padding: 20px 16px;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.stage > :not(.twinkles) {
+  position: relative;
+}
+
+.twinkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.twinkle {
+  position: absolute;
+  opacity: 0.9;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.t1 {
+  top: 26px;
+  left: 30px;
+  width: 22px;
+}
+
+.t2 {
+  top: 54px;
+  right: 34px;
+  width: 20px;
+  animation-delay: 0.8s;
+}
+
+.t3 {
+  top: 150px;
+  left: 44px;
+  width: 14px;
+  animation-delay: 1.6s;
+}
+
+.t4 {
+  top: 176px;
+  right: 50px;
+  width: 18px;
+  animation-delay: 0.4s;
+}
+
+.t5 {
+  top: 232px;
+  left: 60px;
+  width: 16px;
+  animation-delay: 2.2s;
+}
+
+.buddy {
+  width: 190px;
+  height: 190px;
+  margin: 0 auto;
+  transform-origin: 50% 100%;
+}
+
+.buddy.mini {
+  width: 52px;
+  height: 52px;
+}
+
+/* 잔량이 바뀔 때 살짝 출렁이며 따라온다. */
+.level {
+  transform: translateY(var(--hidden, 0px));
+  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.wave {
+  animation: wave 2.4s linear infinite;
+}
+
+.idle {
+  animation: breathe 3.2s ease-in-out infinite;
+}
+
+.bounce {
+  animation: bounce 0.9s ease-in-out infinite;
+}
+
+.sway {
+  animation: sway 2.4s ease-in-out infinite;
+}
+
+.eyes {
+  transform-origin: 60px 68px;
+  animation: blink 4.5s infinite;
+}
+
+.bolt {
+  transform-origin: 104px 20px;
+  animation: flash 0.9s ease-in-out infinite;
+}
+
+.sparkle {
+  opacity: 0;
+  animation: rise 1.6s ease-out infinite;
+}
+
+.mini .wave,
+.mini .eyes {
+  animation: none;
+}
+
+@keyframes wave {
+  to {
+    transform: translateX(40px);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.02, 0.98);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-8px) scale(0.97, 1.04);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(0.6);
+    opacity: 0.35;
+  }
+}
+
+@keyframes flash {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(6px) scale(0.4);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-22px) scale(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level {
+    transition: none;
+  }
+  .wave,
+  .idle,
+  .bounce,
+  .sway,
+  .eyes,
+  .bolt,
+  .twinkle {
+    animation: none;
+  }
+  .sparkle {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.percent {
+  margin: 6px 0 0;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* 기기가 알려 준 잔량은 어림값이라 숫자 앞에 작게 "약"을 붙인다. */
+.about {
+  margin-right: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--outline);
+}
+
+.mood {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--outline);
+}
+
+.caption {
+  display: inline-block;
+  max-width: 100%;
+  margin: 10px 0 0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ── 공통 버튼 ─────────────────────────────── */
+
+button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.1s, background 0.2s, border-color 0.2s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* ── 탭 ───────────────────────────────────── */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 20px;
+  background: #ffffff;
+}
+
+.tab {
+  flex: 1;
+  padding: 8px 4px;
+  border-radius: 16px;
+  font-size: 14px;
+  background: transparent;
+  color: #9a8c98;
+}
+
+.tab.selected {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ── 패널 ─────────────────────────────────── */
+
+.panel {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #9a8c98;
+}
+
+.panel h2:not(:first-child) {
+  margin-top: 6px;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border-radius: 18px;
+  padding: 10px 2px 8px;
+  font-size: 12px;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+}
+
+.chip.selected {
+  border-color: var(--chip-outline);
+}
+
+.swatches {
+  display: flex;
+  justify-content: space-between;
+}
+
+.swatch {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--sw-fill);
+  border-color: #ffffff;
+  outline: 2px solid transparent;
+  transition: transform 0.1s, outline-color 0.2s;
+}
+
+.swatch.selected {
+  outline-color: var(--sw-outline);
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border-radius: 16px;
+  padding: 8px 2px;
+  font-size: 12px;
+  background: #fff9f5;
+  color: #3a2e39;
+}
+
+.pick.selected {
+  border-color: var(--outline);
+  background: var(--bg);
+}
+
+.sticker-icon,
+.no-sticker {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.no-sticker {
+  border: 2px dashed #c9bfc7;
+  border-radius: 50%;
+}
+
+.caption-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #f1e8e4;
+  border-radius: 16px;
+  background: #fff9f5;
+  font: inherit;
+  /* 16px보다 작으면 아이폰이 입력할 때 화면을 확대한다. */
+  font-size: 16px;
+  font-weight: 600;
+  color: #3a2e39;
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+  transition: border-color 0.2s;
+}
+
+.caption-input::placeholder {
+  color: #c9bfc7;
+}
+
+.caption-input:focus {
+  border-color: var(--outline);
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--outline);
+}
+
+.plug {
+  border-radius: 16px;
+  padding: 10px 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.plug.on {
+  border-color: var(--outline);
+}
+
+/* ── 배경화면 탭 ───────────────────────────── */
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #6f6470;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* 배경화면을 화면 가득 깔아 진짜 상단바와 맞춰 보는 화면. */
+.fitting {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.fitting-wall {
+  position: absolute;
+  inset: 0;
+}
+
+.fitting-wall svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fitting-tools {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.fitting-help,
+.fitting-notice {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fitting-notice {
+  font-size: 12px;
+  color: var(--outline);
+}
+
+.nudges,
+.fitting-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.nudge {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 14px;
+  font-size: 18px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.nudge.reset {
+  flex: 1.7;
+  font-size: 13px;
+}
+
+.fitting-actions .plug {
+  flex: 1;
+}

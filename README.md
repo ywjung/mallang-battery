@@ -23,3 +23,21 @@ iOS는 앱에 잔량을 5% 단위로만 알려 줍니다. 그래서 앱과 위�
 ## 개인정보
 
 말랑 배터리는 개인정보를 수집하지 않습니다. 자세한 내용은 [개인정보 처리방침](PRIVACY.md)을 보세요.
+
+## 소스
+
+Rust로 만들었습니다. 화면은 Dioxus, 위젯은 Rust 정적 라이브러리를 얇은 Swift(WidgetKit) 껍데기가 부릅니다.
+
+- `crates/core`: 배터리 잔량, 기분, 테마 같은 순수 로직
+- `crates/art`: 캐릭터, 배경화면, 위젯 그림(SVG) 생성
+- `crates/app`: 앱 화면
+- `crates/widget`: 홈 화면·잠금 화면 위젯
+- `scripts`: 시뮬레이터, 실기기, 출시용 번들 스크립트
+
+```bash
+cargo test -p battery-core -p battery-art -p battery-widget --features battery-art/png
+```
+
+```bash
+scripts/ios-sim.sh --run
+```

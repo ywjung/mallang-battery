@@ -1,0 +1,102 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		4D0000000000000000000001 /* Stub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0000000000000000000002 /* Stub.swift */; };
+		4D0000000000000000000002 /* Stub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stub.swift; sourceTree = "<group>"; };
+		4D0000000000000000000003 /* Stub.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Stub.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D0000000000000000000004 = {
+			isa = PBXGroup;
+			children = (
+				4D0000000000000000000002 /* Stub.swift */,
+				4D0000000000000000000003 /* Stub.app */,
+			);
+			sourceTree = "<group>";
+		};
+		4D0000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D0000000000000000000001 /* Stub.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D0000000000000000000006 /* Stub */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4D0000000000000000000009;
+			buildPhases = (
+				4D0000000000000000000005 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Stub;
+			productName = Stub;
+			productReference = 4D0000000000000000000003 /* Stub.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4D0000000000000000000007 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = 4D0000000000000000000008;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = ko;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				ko,
+				Base,
+			);
+			mainGroup = 4D0000000000000000000004;
+			productRefGroup = 4D0000000000000000000004;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4D0000000000000000000006 /* Stub */,
+			);
+		};
+		4D0000000000000000000008 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D000000000000000000000A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4D0000000000000000000009 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D000000000000000000000B /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4D000000000000000000000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4D000000000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ../app.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.mallang.battery;
+				PRODUCT_NAME = Stub;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+	};
+	rootObject = 4D0000000000000000000007 /* Project object */;
+}

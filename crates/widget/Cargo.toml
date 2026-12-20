@@ -1,0 +1,12 @@
+[package]
+name = "battery-widget"
+version.workspace = true
+edition.workspace = true
+
+# 홈 화면 위젯(Swift)에 붙여 넣는 정적 라이브러리.
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+battery-art = { path = "../art", features = ["png"] }
+battery-core = { path = "../core" }
